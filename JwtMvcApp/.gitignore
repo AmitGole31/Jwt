@@ -1,0 +1,17 @@
+## .NET build output
+bin/
+obj/
+
+## Rider / VS
+.vs/
+.idea/
+*.user
+
+## User secrets / local db
+*.db
+*.db-shm
+*.db-wal
+
+## OS
+.DS_Store
+Thumbs.db

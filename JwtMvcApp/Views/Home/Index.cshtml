@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Home";
+    var isAuth = User?.Identity?.IsAuthenticated ?? false;
+}
+
+<main class="page">
+    <section class="hero">
+        <span class="eyebrow">ASP.NET Core MVC</span>
+        <h1>Sign-up, sign-in and sign-out, secured with JWT.</h1>
+        <p>
+            A minimal but complete authentication flow. Registering or signing in mints a
+            signed JSON Web Token, stored in an HttpOnly cookie and validated on every
+            request. Protected pages stay locked until you hold a valid token.
+        </p>
+
+        <div class="actions">
+            @if (isAuth)
+            {
+                <a class="btn btn-inline" asp-controller="Home" asp-action="Dashboard">Open dashboard</a>
+            }
+            else
+            {
+                <a class="btn btn-inline" asp-controller="Account" asp-action="Register">Create an account</a>
+                <a class="btn btn-ghost" asp-controller="Account" asp-action="Login">Sign in</a>
+            }
+        </div>
+    </section>
+
+    <section class="feature-grid">
+        <div class="feature">
+            <h3>Signed tokens</h3>
+            <p>HMAC-SHA256 JWTs carry the user's identity claims and are verified on each request.</p>
+        </div>
+        <div class="feature">
+            <h3>Hashed passwords</h3>
+            <p>Passwords are stored as salted PBKDF2 hashes — never in plain text.</p>
+        </div>
+        <div class="feature">
+            <h3>Protected routes</h3>
+            <p>The <code>[Authorize]</code> attribute guards pages and redirects guests to sign in.</p>
+        </div>
+    </section>
+</main>

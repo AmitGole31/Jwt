@@ -1,0 +1,50 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Dashboard";
+
+    string Short(string type)
+    {
+        var slash = type.LastIndexOf('/');
+        return slash >= 0 ? type[(slash + 1)..] : type;
+    }
+
+    string Display(Claim c)
+    {
+        
+        if ((c.Type is "exp" or "nbf" or "iat") && long.TryParse(c.Value, out var unix))
+        {
+            return DateTimeOffset.FromUnixTimeSeconds(unix).UtcDateTime.ToString("u");
+        }
+        return c.Value;
+    }
+}
+
+<main class="page">
+    <section class="welcome">
+        <h1>Welcome, @User.Identity?.Name 👋</h1>
+        <p>You're viewing a protected page. It loaded because your request carried a valid JWT.</p>
+    </section>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Token claims</h2>
+            <span class="tag">authenticated</span>
+        </div>
+        <table class="claims">
+            <tbody>
+                @foreach (var claim in User.Claims)
+                {
+                    <tr>
+                        <td class="k" title="@claim.Type">@Short(claim.Type)</td>
+                        <td class="v">@Display(claim)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="hint">
+        These values were read straight out of the verified token — no database lookup.
+        Sign out to clear the cookie and you'll be sent back to the sign-in page.
+    </p>
+</main>

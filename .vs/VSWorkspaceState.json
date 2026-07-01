@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\JwtMvcApp",
+    "\\JwtMvcApp\\Controllers",
+    "\\JwtMvcApp\\Helpers",
+    "\\JwtMvcApp\\Models",
+    "\\JwtMvcApp\\Services",
+    "\\JwtMvcApp\\Views",
+    "\\JwtMvcApp\\Views\\Account",
+    "\\JwtMvcApp\\Views\\Home",
+    "\\JwtMvcApp\\wwwroot\\css"
+  ],
+  "PreviewInSolutionExplorer": false
+}
